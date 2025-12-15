@@ -31,12 +31,41 @@ function renderTasks() {
         const taskList = document.getElementById("taskList") 
         taskList.innerHTML = ""
 
-        let i = 0
-        for (i; i < tasks.length; i++) { 
+        
+        for (let i = 0; i < tasks.length; i++) { 
             let newTask = document.createElement("li") // Cria um novo elemento <li> para representar a nova tarefa
             newTask.textContent = tasks[i] // Adiciona o texto da tarefa dentro do novo <li>
-            taskList.appendChild(newTask) // Coloca o novo <li> dentro da lista de tarefas
+            
+            
+            let deleteButton = document.createElement("button")
+            deleteButton.className = "delete"
+            deleteButton.textContent = "Delete"
+            deleteButton.onclick = () => deleteTask(i)
 
+            let editButton = document.createElement("button")
+            editButton.className = "edit"
+            editButton.textContent = "Edit"
+            editButton.onclick = () => editTask(i)
+            
+
+            newTask.appendChild(deleteButton)
+            newTask.appendChild(editButton)
+
+            taskList.appendChild(newTask) // Coloca o novo <li> dentro da lista de tarefas
         }
 
+}
+
+function deleteTask(i) {
+    tasks.splice(i, 1)
+    renderTasks()
+}
+
+
+function editTask(i) {
+    let editedTask = prompt("Edit your task")
+    if (editedTask.trim !== "") {
+        tasks[i] = editedTask
+        renderTasks()
+    }
 }
