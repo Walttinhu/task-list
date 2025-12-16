@@ -69,3 +69,10 @@ function editTask(i) {
         renderTasks()
     }
 }
+
+function cleanList() {
+    tasks.length = 0
+    renderTasks()
+    const message = document.getElementById("message")
+    message.textContent = "Task List cleaned Sucessfully"
+}
