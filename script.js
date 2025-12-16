@@ -57,8 +57,15 @@ function renderTasks() {
 }
 
 function deleteTask(i) {
+
+    const isConfirmed = confirm("Are you sure you want to delete this task?");
+
+    if (isConfirmed) {
     tasks.splice(i, 1)
     renderTasks()
+    const message = document.getElementById("message")
+    message.textContent = "Task deleted  Sucessfully"
+    }
 }
 
 
@@ -67,12 +74,18 @@ function editTask(i) {
     if (editedTask.trim !== "") {
         tasks[i] = editedTask
         renderTasks()
+        const message = document.getElementById("message")
+        message.textContent = "Task Edited Sucessfully"
     }
 }
 
 function cleanList() {
+    const isConfirmed = confirm("Are you sure you want to clean your list?");
+
+    if (isConfirmed) {
     tasks.length = 0
     renderTasks()
     const message = document.getElementById("message")
     message.textContent = "Task List cleaned Sucessfully"
+    }    
 }
