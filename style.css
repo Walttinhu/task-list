@@ -52,13 +52,15 @@ ul {
 }
 
 ul li {
+    max-width: 500px;
+    width: 80%;
     display: grid;
     justify-content: center;
     align-items: center;
     background-color: #F8FAFC;
     color: #1F2A35;
     padding: 10px;
-    margin: 10px 0;
+    margin: 10px auto;
     border-radius: 6px;
     border: 1px solid #D0D5DD;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
